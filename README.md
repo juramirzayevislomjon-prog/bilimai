@@ -36,7 +36,7 @@ va `data/media/` (yuklangan materiallar). Yangi joyda birinchi ishga tushirishda
 ### 0.2. Yuklab olish
 
 ```bash
-git clone https://github.com/Islomjonjuramirzayev/bilimai.git
+git clone https://github.com/juramirzayevislomjon-prog/bilimai.git
 cd bilimai
 cp .env.example .env          # Windows: copy .env.example .env
 ```
