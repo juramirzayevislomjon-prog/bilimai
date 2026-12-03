@@ -319,10 +319,23 @@ def mock_quiz(text: str, count: int) -> list[dict]:
 NOT_FOUND = "Yuklangan manbalarda bu savolga javob topilmadi."
 
 
-def answer_question(question: str, context: str, history: list[dict], mode: str = "general", language: str = "") -> str:
+PROGRESS_WORDS = ("progress", "natija", "o'zlashtir", "o‘zlashtir", "baho", "ball", "reyting", "zaif",
+                  "qanday o'qiyap", "qanday o‘qiyap", "my score", "результат", "прогресс", "успеваем")
+
+
+def _asks_progress(question: str) -> bool:
+    q = question.lower()
+    return any(w in q for w in PROGRESS_WORDS)
+
+
+def answer_question(question: str, context: str, history: list[dict], mode: str = "general", language: str = "",
+                    student_info: str = "") -> str:
     if provider() == "mock":
         if mode == "language":
             return mock_language_tutor(question, language, len(history))
+        if student_info and _asks_progress(question):
+            return "**Sizning progressingiz (tizimdagi ma'lumotlar bo'yicha):**\n\n" + "\n".join(
+                f"- {line}" for line in student_info.splitlines())
         return _mock_answer(question, context, mode)
     if mode == "language":
         lang = LANG_NAMES.get(language, "ingliz")
@@ -339,6 +352,14 @@ def answer_question(question: str, context: str, history: list[dict], mode: str 
         )
     else:
         system = "Sen BILIM AI ta'lim yordamchisisan. O'zbek tilida aniq, qisqa va tushunarli javob ber."
+        if student_info:
+            system += (
+                "\n\nQuyida shu talabaning BILIM AI tizimidagi haqiqiy natijalari berilgan. Talaba o'z progressi, "
+                "baholari, zaif mavzulari yoki nimani takrorlash kerakligi haqida so'rasa, FAQAT shu ma'lumotlarga "
+                "tayan, raqamlarni o'zgartirma va yo'q ma'lumotni o'ylab topma. Natijalarni tahlil qilib, aniq "
+                "keyingi qadamlarni tavsiya qil. Talaba boshqa tilda yozsa, o'sha tilda javob ber.\n\n"
+                "TALABA NATIJALARI:\n" + student_info
+            )
     msgs = [*history[-10:], {"role": "user", "content": question}]
     return complete(system, msgs)
 

@@ -43,7 +43,7 @@ async function save() {
     <PageHeader title="Shaxsiy profil" subtitle="Ma’lumotlaringizni yangilang" :icon="UserRound">
       <button class="btn btn-primary" :disabled="busy" @click="save"><LoaderCircle v-if="busy" :size="17" class="spin" /><Save v-else :size="17" /> Saqlash</button>
     </PageHeader>
-    <div class="grid g-side" style="grid-template-columns: minmax(0, 1fr) minmax(0, 2fr)">
+    <div class="grid g-side" style="--side-cols: minmax(0, 1fr) minmax(0, 2fr)">
       <div class="card center-text">
         <div style="position: relative; display: inline-block">
           <img v-if="preview || auth.user.value?.avatar_url" :src="preview || auth.user.value?.avatar_url || ''" class="avatar lg" alt="" />

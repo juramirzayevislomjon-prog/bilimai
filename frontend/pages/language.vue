@@ -87,7 +87,7 @@ onMounted(load)
       </div>
     </div>
 
-    <div class="grid g-side" style="margin-top: 18px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr)">
+    <div class="grid g-side" style="margin-top: 18px; --side-cols: minmax(0, 2fr) minmax(0, 1fr)">
       <div class="card">
         <div class="card-head"><div class="ttl"><div class="ic"><MessagesSquare :size="18" /></div><div><h2>3. Yozma amaliyot</h2><span class="xs muted">AI bilan shu tilda suhbatlashing</span></div></div></div>
         <ChatBox :key="lang" mode="language" :language="lang" compact

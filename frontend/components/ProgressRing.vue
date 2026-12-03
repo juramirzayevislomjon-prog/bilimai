@@ -8,6 +8,8 @@ const c = computed(() => 2 * Math.PI * r.value)
 const mounted = ref(false)
 onMounted(() => requestAnimationFrame(() => (mounted.value = true)))
 const offset = computed(() => c.value * (1 - (mounted.value ? Math.min(100, props.value ?? 0) : 0) / 100))
+// Matn halqa ichiga sig'ishi uchun shrift o'lchami halqa o'lchamiga moslanadi
+const fontSize = computed(() => Math.max(11, Math.min(26, Math.round((props.size - props.stroke * 2) * 0.3))))
 </script>
 
 <template>
@@ -23,8 +25,11 @@ const offset = computed(() => c.value * (1 - (mounted.value ? Math.min(100, prop
               :stroke-dasharray="c" :stroke-dashoffset="offset" />
     </svg>
     <div class="ring-val">
-      <b>{{ value == null ? '—' : `${Math.round(value)}%` }}</b>
-      <div v-if="label" class="xs muted">{{ label }}</div>
+      <b :style="{ fontSize: `${fontSize}px` }">
+        <template v-if="value == null">—</template>
+        <template v-else>{{ Math.round(value) }}<small class="ring-pct">%</small></template>
+      </b>
+      <div v-if="label && size >= 100" class="xs muted">{{ label }}</div>
     </div>
   </div>
 </template>

@@ -119,7 +119,7 @@ onMounted(load)
       <div v-for="(m, i) in msgs" :key="i" class="msg-row" :class="m.role">
         <div v-if="m.role === 'assistant'" class="bot-av"><Bot :size="17" /></div>
         <div v-else class="avatar sm">{{ initials(auth.user.value?.full_name) }}</div>
-        <div style="max-width: 100%; display: flex; flex-direction: column" :style="{ alignItems: m.role === 'user' ? 'flex-end' : 'flex-start' }">
+        <div style="max-width: 100%; min-width: 0; flex: 1; display: flex; flex-direction: column" :style="{ alignItems: m.role === 'user' ? 'flex-end' : 'flex-start' }">
           <div class="msg" :class="m.role">
             <Md v-if="m.role === 'assistant'" :text="m.content" />
             <template v-else><span style="white-space: pre-wrap">{{ m.content }}</span></template>

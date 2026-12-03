@@ -84,3 +84,29 @@ def compute_progress(student):
             for p in LanguageProfile.objects.filter(user=student)
         ],
     }
+
+
+def progress_summary(student) -> str:
+    """AI yordamchi uchun talaba progressining qisqa, anonim matni (ism va guruh nomisiz)."""
+    p = compute_progress(student)
+    lines = []
+    if p["mastery"] is None:
+        lines.append("Talaba hali o'qituvchi testlarini topshirmagan.")
+    else:
+        lines.append(f"Umumiy o'zlashtirish: {p['mastery']}%. Topshirilgan testlar soni: {p['attempts_count']}.")
+    if p["rating"] and p["rating"]["position"]:
+        lines.append(f"Guruhdagi o'rni: {p['rating']['position']} / {p['rating']['total']}.")
+    for s in p["subjects"]:
+        topics = ", ".join(f"{t['title']} — eng yaxshi {t['best']}% ({t['attempts']} urinish)" for t in s["topics"])
+        lines.append(f"Fan «{s['name']}»: o'zlashtirish {s['mastery']}%. Mavzular: {topics}.")
+    if p["weak_topics"]:
+        lines.append("Zaif mavzular (60% dan past): " + ", ".join(f"{t['title']} ({t['best']}%)" for t in p["weak_topics"]) + ".")
+    recent = [h for h in p["history"][:5]]
+    if recent:
+        lines.append("Oxirgi testlar: " + "; ".join(
+            f"{h['quiz_title']} — {h['score']}% ({h['correct_count']}/{h['total']}, {h['created_at']:%Y-%m-%d})" for h in recent) + ".")
+    if p["languages"]:
+        names = {"en": "Ingliz", "ru": "Rus"}
+        lines.append("Til darajalari: " + ", ".join(
+            f"{names.get(l['language'], l['language'])} {l['level'] or 'aniqlanmagan'} ({l['lessons_completed']} dars)" for l in p["languages"]) + ".")
+    return "\n".join(lines)

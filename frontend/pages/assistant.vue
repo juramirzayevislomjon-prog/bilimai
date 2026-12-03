@@ -11,7 +11,7 @@ const suggestions = [
 <template>
   <div>
     <PageHeader title="AI yordamchi" subtitle="Erkin savol-javob, tushuntirish va bilimni sinash" :icon="Bot" />
-    <div class="grid g-side" style="grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr)">
+    <div class="grid g-side" style="--side-cols: minmax(0, 2.4fr) minmax(0, 1fr)">
       <div class="card"><ChatBox mode="general" :suggestions="suggestions" /></div>
       <div class="stack">
         <div class="card tint">

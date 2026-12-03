@@ -23,7 +23,7 @@ from .extract import extract_text
 from .models import (
     Attempt, AttemptAnswer, ChatMessage, Choice, LanguageProfile, Material, Question, Quiz, Subject, Topic,
 )
-from .progress import compute_progress
+from .progress import compute_progress, progress_summary
 from .serializers import (
     AttemptDetailSerializer, AttemptSerializer, LanguageProfileSerializer, MaterialSerializer,
     QuizPublicSerializer, QuizTakeSerializer, QuizTeacherSerializer, SubjectSerializer, TopicSerializer,
@@ -430,7 +430,10 @@ class ChatView(APIView):
         history_qs = self._filter(request, {"mode": mode, "topic": topic.id if topic else None, "language": language})
         history = [{"role": m.role, "content": m.content} for m in history_qs.order_by("-created_at")[:10]][::-1]
         try:
-            answer = ai.answer_question(message, context, history, mode=mode, language=language)
+            student_info = progress_summary(request.user) if (
+                mode == "general" and request.user.role == User.Role.STUDENT) else ""
+            answer = ai.answer_question(message, context, history, mode=mode, language=language,
+                                        student_info=student_info)
         except ai.AIError as exc:
             return ai_error(exc)
         common = {"user": request.user, "topic": topic, "mode": mode, "language": language}
