@@ -112,6 +112,9 @@ def _gemini_error(r) -> str:
     except ValueError:
         msg = ""
     hint = GEMINI_HINTS.get(r.status_code, "Gemini xizmati xatolik qaytardi.")
+    if "billing" in msg.lower() or "free tier" in msg.lower():
+        hint = ("Bu Google loyihasida bepul tarif yo'q — https://aistudio.google.com/billing "
+                "da to'lovni (billing) yoqing yoki boshqa Google akkauntdan kalit oling.")
     return f"Gemini {r.status_code}: {hint}" + (f" ({msg[:200]})" if msg else "")
 
 
