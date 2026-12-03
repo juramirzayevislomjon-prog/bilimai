@@ -1,0 +1,8 @@
+--- Slayd 1 ---
+Stek va navbat
+--- Slayd 2 ---
+Stek: LIFO — Last In, First Out. Amallar: push, pop, peek.
+--- Slayd 3 ---
+Navbat: FIFO — First In, First Out. Amallar: enqueue, dequeue.
+--- Slayd 4 ---
+Qo'llanilishi: brauzerda "orqaga" tugmasi stek, printer navbati esa navbat tuzilmasidir.

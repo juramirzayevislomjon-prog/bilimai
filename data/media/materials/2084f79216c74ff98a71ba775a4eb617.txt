@@ -1,0 +1,9 @@
+Relyatsion model
+
+Relyatsion modelda ma'lumotlar jadvallar ko'rinishida saqlanadi.
+Jadvalning har bir satri yozuv, har bir ustuni esa atribut deb ataladi.
+Birlamchi kalit jadvaldagi har bir yozuvni yagona tarzda aniqlaydi va takrorlanmaydi.
+Tashqi kalit bir jadvalni boshqa jadvalning birlamchi kaliti bilan bog'laydi.
+Jadvallar orasida birga-bir, birga-ko'p va ko'pga-ko'p bog'lanishlar bo'ladi.
+Ko'pga-ko'p bog'lanish oraliq jadval yordamida amalga oshiriladi.
+PostgreSQL, MySQL va Oracle relyatsion ma'lumotlar bazasini boshqarish tizimlariga misoldir.

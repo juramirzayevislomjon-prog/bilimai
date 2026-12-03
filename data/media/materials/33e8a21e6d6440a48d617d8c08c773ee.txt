@@ -1,0 +1,9 @@
+Dasturlash tillari
+
+Kompilyator butun dastur matnini ishga tushirishdan oldin mashina kodiga o'giradi.
+Interpretator esa dastur buyruqlarini satrma-satr o'qib, darhol bajaradi.
+Python interpretatsiya qilinadigan, C++ esa kompilyatsiya qilinadigan tilga misoldir.
+Obyektga yo'naltirilgan dasturlashning asosiy tamoyillari: inkapsulyatsiya, vorislik, polimorfizm va abstraksiya.
+Inkapsulyatsiya ma'lumotlar va ular ustidagi amallarni bitta sinf ichida birlashtirib, tashqaridan yashiradi.
+Vorislik yangi sinfga mavjud sinf xususiyatlarini meros qilib olish imkonini beradi.
+Funksional dasturlashda funksiyalar asosiy qurilish bloki bo'lib, holat o'zgarishidan qochiladi.

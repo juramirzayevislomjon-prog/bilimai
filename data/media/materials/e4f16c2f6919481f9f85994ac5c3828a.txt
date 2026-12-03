@@ -1,0 +1,10 @@
+Ma'lumotlar tuzilmalari
+
+Ma'lumotlar tuzilmasi — ma'lumotlarni xotirada saqlash va ular ustida amallar bajarish usulidir.
+Massiv bir xil turdagi elementlarni ketma-ket xotira kataklarida saqlaydi va indeks orqali O(1) vaqtda murojaat qilish imkonini beradi.
+Bog'langan ro'yxatda har bir element keyingi elementga ko'rsatkich saqlaydi, shuning uchun o'rtaga element qo'shish oson.
+Stek LIFO tamoyili asosida ishlaydi: oxirgi qo'shilgan element birinchi bo'lib olinadi.
+Navbat FIFO tamoyili asosida ishlaydi: birinchi qo'shilgan element birinchi bo'lib olinadi.
+Ikkilik qidiruv daraxtida chap shoxdagi qiymatlar tugundan kichik, o'ng shoxdagilar esa katta bo'ladi.
+Xesh-jadval kalit bo'yicha qidirishni o'rtacha O(1) vaqtda bajaradi.
+Graf tugunlar va ularni bog'lovchi qirralardan iborat bo'lib, tarmoqlar va yo'llarni modellashtirishda ishlatiladi.

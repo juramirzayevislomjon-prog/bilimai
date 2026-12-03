@@ -1,0 +1,28 @@
+Algoritm tushunchasi
+
+Algoritm — bu aniq masalani hal qilish uchun bajariladigan chekli va tartiblangan amallar ketma-ketligidir.
+Algoritmning asosiy xossalari: diskretlik, aniqlik, tushunarlilik, natijaviylik va ommaviylik.
+Diskretlik xossasi algoritm alohida qadamlardan iborat bo'lishini bildiradi.
+Natijaviylik xossasi algoritm chekli qadamdan so'ng albatta natijaga olib kelishini anglatadi.
+Ommaviylik xossasi algoritmni bir turdagi masalalarning butun sinfiga qo'llash mumkinligini bildiradi.
+
+Algoritmlarni tasvirlash usullari
+
+Algoritmlar so'zli, grafik (blok-sxema), psevdokod va dasturlash tili yordamida tasvirlanadi.
+Blok-sxemada oval shakl algoritmning boshlanishi va tugashini ko'rsatadi.
+Romb shakli blok-sxemada shart tekshirilishini, ya'ni tarmoqlanishni ifodalaydi.
+To'rtburchak shakli blok-sxemada hisoblash yoki qiymat berish amalini bildiradi.
+
+Algoritm turlari
+
+Chiziqli algoritmda amallar hech qanday shartsiz ketma-ket bajariladi.
+Tarmoqlanuvchi algoritmda shartga qarab turli amallar ketma-ketligi tanlanadi.
+Takrorlanuvchi algoritmda (sikl) ma'lum amallar bir necha marta qayta bajariladi.
+Rekursiv algoritm o'zini o'zi chaqirish orqali masalani kichikroq qismlarga ajratib yechadi.
+
+Algoritm murakkabligi
+
+Algoritm samaradorligi vaqt murakkabligi va xotira murakkabligi bilan baholanadi.
+Chiziqli qidiruvning vaqt murakkabligi O(n) ga teng, chunki har bir element tekshiriladi.
+Binar qidiruv faqat saralangan massivda ishlaydi va uning murakkabligi O(log n) ga teng.
+Pufakchali saralash algoritmining eng yomon holatdagi murakkabligi O(n²) ga teng.

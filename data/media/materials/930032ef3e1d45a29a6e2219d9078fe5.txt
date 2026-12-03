@@ -1,0 +1,5 @@
+SELECT ustun FROM jadval WHERE shart ORDER BY ustun DESC;
+INSERT INTO jadval (a, b) VALUES (1, 2);
+UPDATE jadval SET a = 5 WHERE id = 1;
+DELETE FROM jadval WHERE id = 1;
+SELECT guruh, AVG(ball) FROM natijalar GROUP BY guruh HAVING AVG(ball) > 70;

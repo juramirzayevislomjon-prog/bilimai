@@ -1,0 +1,10 @@
+SQL asoslari
+
+SQL — relyatsion ma'lumotlar bazalari bilan ishlash uchun mo'ljallangan so'rovlar tili.
+SELECT operatori jadvaldan ma'lumotlarni tanlab olish uchun ishlatiladi.
+WHERE bandi yozuvlarni berilgan shart bo'yicha filtrlaydi.
+INNER JOIN ikki jadvaldan faqat mos keluvchi yozuvlarni qaytaradi.
+LEFT JOIN chap jadvalning barcha yozuvlarini va o'ng jadvaldagi mos yozuvlarni qaytaradi.
+GROUP BY yozuvlarni guruhlaydi, HAVING esa guruhlar bo'yicha shart qo'yadi.
+COUNT, SUM, AVG, MIN va MAX agregat funksiyalar hisoblanadi.
+ORDER BY natijani saralaydi, DESC esa kamayish tartibini bildiradi.

@@ -1,0 +1,10 @@
+Talab va taklif
+
+Talab — xaridorlarning ma'lum narxda tovar sotib olishga tayyorligi va imkoniyatidir.
+Talab qonuniga ko'ra, boshqa sharoitlar o'zgarmaganda narx oshsa, talab miqdori kamayadi.
+Taklif — sotuvchilarning ma'lum narxda tovarni sotishga tayyorligidir.
+Taklif qonuniga ko'ra narx oshsa, taklif miqdori ortadi.
+Bozor muvozanati talab va taklif miqdorlari teng bo'lgan nuqtada yuzaga keladi.
+Narx muvozanatdan yuqori bo'lsa, bozorda ortiqcha tovar (taklif ortiqchaligi) paydo bo'ladi.
+Narx elastikligi talab miqdorining narx o'zgarishiga qanchalik sezgir ekanini ko'rsatadi.
+Non va dori kabi zarur tovarlarga talab odatda noelastik bo'ladi.

@@ -1,0 +1,9 @@
+**/node_modules
+**/.nuxt
+**/.output
+**/__pycache__
+**/*.pyc
+backend/media
+backend/staticfiles
+.env
+.git
