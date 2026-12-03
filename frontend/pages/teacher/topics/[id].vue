@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { KIND_ICONS, KIND_TONES } from '~/utils/icons'
+import { KIND_NAMES } from '~/utils/format'
 import { CloudUpload, ExternalLink, FileCheck, FileExclamationPoint, FolderOpen, Layers, ListChecks, LoaderCircle, PenLine, Sparkles, Trash2, Users, WandSparkles } from 'lucide-vue-next'
 const route = useRoute()
 const { api, openFile } = useApi()

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { KIND_ICONS, KIND_TONES } from '~/utils/icons'
+import { KIND_NAMES } from '~/utils/format'
 import { ArrowRight, BookOpen, ChartColumn, FolderOpen, Layers, LayoutDashboard, LoaderCircle, Plus, Rocket, Trash2, Users, WandSparkles, X } from 'lucide-vue-next'
 const { api } = useApi()
 const auth = useAuth()
