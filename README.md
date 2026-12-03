@@ -163,14 +163,29 @@ API konteyneri har safar ishga tushganda migratsiyalarni avtomatik bajaradi.
 ### Demo akkauntlar
 
 Barchasining paroli: **`Demo12345!`**
+Kirish sahifasidagi **O‘qituvchi / Talaba / Ota-ona** tugmalari asosiy demo akkauntlarga bir bosishda kiradi.
 
-| Login | Rol | Nima ko‘rsatadi |
+**Taqdimot uchun asosiy akkauntlar:**
+
+| Login | Parol | Rol | Kim / nima ko‘rsatadi |
+| --- | --- | --- | --- |
+| `teacher` | `Demo12345!` | O‘qituvchi | Karimova Dilnoza — “Informatika asoslari”, “Ma’lumotlar bazalari”: materiallar, AI test yaratish, natijalar paneli |
+| `student` | `Demo12345!` | Talaba (101-guruh) | Aliyev Jasur — eng ko‘p natijaga ega: fanlar, “Bilaman/Bilmayman”, testlar, xatolar tahlili, progress, AI yordamchi |
+| `parent` | `Demo12345!` | Ota-ona | Aliyev Bahodir — `student` ga tasdiqlangan bog‘lanish, farzand progressini ko‘radi |
+| `admin` | `Demo12345!` | Superuser | Django admin panel: http://localhost:8000/admin/ |
+
+**Qo‘shimcha akkauntlar:**
+
+| Login | Parol | Rol |
 | --- | --- | --- |
-| `teacher` | O‘qituvchi | “Informatika asoslari” fani, ma’ruza matni, e’lon qilingan test |
-| `student` | Talaba (101-guruh) | Fanlar, “Bilaman/Bilmayman”, test, xatolar tahlili, progress |
-| `student2`…`student4` | Talabalar | Guruh reytingi uchun |
-| `parent` | Ota-ona | `student` ga tasdiqlangan bog‘lanish |
-| `admin` | Superuser | Django admin panel |
+| `teacher2` | `Demo12345!` | O‘qituvchi — Usmonov Bekzod (“Huquqshunoslik asoslari”, “Iqtisodiyot nazariyasi”) |
+| `parent2` | `Demo12345!` | Ota-ona |
+| `student2` … `student7` | `Demo12345!` | Talabalar, 101-guruh (guruh reytingi uchun) |
+| `student8` … `student12` | `Demo12345!` | Talabalar, 102-guruh |
+| `student13` … `student17` | `Demo12345!` | Talabalar, 201-guruh |
+
+**Taqdimot maslahati:** bir vaqtda bir nechta rolni ko‘rsatish uchun o‘qituvchini oddiy oynada, talabani inkognito oynada,
+ota-onani boshqa brauzerda oching — har biri alohida tizimga kirgan holda qoladi.
 
 ### Foydali buyruqlar
 
