@@ -116,10 +116,12 @@ FILE_UPLOAD_MAX_MB = int(os.getenv("FILE_UPLOAD_MAX_MB", "20"))
 DATA_UPLOAD_MAX_MEMORY_SIZE = (FILE_UPLOAD_MAX_MB + 1) * 1024 * 1024
 ALLOWED_MATERIAL_EXTENSIONS = [".pdf", ".doc", ".docx", ".ppt", ".pptx", ".txt"]
 
-# AI provayder: openai | gemini | mock
+# AI provayder: openai | gemini | groq | mock
 AI_PROVIDER = os.getenv("AI_PROVIDER", "mock").lower()
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
 OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
+GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 AI_TIMEOUT = int(os.getenv("AI_TIMEOUT", "90"))

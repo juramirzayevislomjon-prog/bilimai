@@ -205,6 +205,11 @@ OPENAI_MODEL=gpt-4o-mini
 AI_PROVIDER=gemini
 GEMINI_API_KEY=...
 GEMINI_MODEL=gemini-3.8-flash
+
+# yoki Groq (bepul, karta talab qilinmaydi)
+AI_PROVIDER=groq
+GROQ_API_KEY=gsk_...
+GROQ_MODEL=llama-3.3-70b-versatile
 ```
 
 so‘ng konteynerni yangi sozlamalar bilan qayta yarating va ulanishni tekshiring:
@@ -214,7 +219,9 @@ docker compose up -d api
 docker compose exec api python manage.py ai_check
 ```
 
-Gemini kalitini https://aistudio.google.com/apikey sahifasida olasiz. Ilovaning yuqori panelida AI holati ko‘rinadi:
+Gemini kalitini https://aistudio.google.com/apikey sahifasida olasiz (ba’zi akkauntlarda faqat billing yoqilgandan keyin ishlaydi).
+Groq kalitini https://console.groq.com/keys da bepul olasiz. Bepul tarifda daqiqalik limitlar bor (taxminan 30 so‘rov va bir necha ming token):
+test generatsiyasi uchun qisqa materiallardan foydalaning. Groq’ning ochiq modellari o‘zbek tilida Gemini’dan biroz zaifroq. Ilovaning yuqori panelida AI holati ko‘rinadi:
 yashil — AI ulangan, sariq — demo rejim yoki kalit yetishmaydi.
 
 API kalitlari faqat backend konteynerida saqlanadi va brauzerga hech qachon yuborilmaydi.

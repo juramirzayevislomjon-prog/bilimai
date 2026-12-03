@@ -5,7 +5,7 @@ from learning import ai
 
 
 class Command(BaseCommand):
-    help = "AI provayder (Gemini/OpenAI) ulanishini tekshiradi: chat va JSON test generatsiyasi."
+    help = "AI provayder (Gemini/OpenAI/Groq) ulanishini tekshiradi: chat va JSON test generatsiyasi."
 
     def handle(self, *args, **options):
         st = ai.status()
@@ -13,7 +13,7 @@ class Command(BaseCommand):
         if st["missing_key"]:
             raise CommandError(f"{settings.AI_PROVIDER.upper()} kaliti .env faylida ko'rsatilmagan — demo rejim ishlayapti.")
         if not st["configured"]:
-            raise CommandError("Demo (mock) rejim. .env da AI_PROVIDER=gemini va GEMINI_API_KEY ni belgilang.")
+            raise CommandError("Demo (mock) rejim. .env da AI_PROVIDER (gemini/openai/groq) va mos API kalitni belgilang.")
         try:
             reply = ai.complete("Qisqa javob ber.", [{"role": "user", "content": "Salom! Bir gapda o'zingni tanishtir."}])
             self.stdout.write(self.style.SUCCESS(f"✔ Chat: {reply.strip()[:200]}"))

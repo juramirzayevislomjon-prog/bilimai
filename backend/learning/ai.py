@@ -36,28 +36,39 @@ def provider() -> str:
         return "openai"
     if p == "gemini" and settings.GEMINI_API_KEY:
         return "gemini"
+    if p == "groq" and settings.GROQ_API_KEY:
+        return "groq"
     return "mock"
+
+
+# OpenAI-mos (OpenAI-compatible) provayderlar: manzil, kalit, model
+OPENAI_COMPATIBLE = {
+    "openai": ("https://api.openai.com/v1/chat/completions", "OPENAI_API_KEY", "OPENAI_MODEL"),
+    "groq": ("https://api.groq.com/openai/v1/chat/completions", "GROQ_API_KEY", "GROQ_MODEL"),
+}
 
 
 def complete(system: str, messages: list[dict], json_mode: bool = False) -> str:
     """messages: [{"role": "user"|"assistant", "content": str}, ...]"""
     p = provider()
     try:
-        if p == "openai":
+        if p in OPENAI_COMPATIBLE:
+            url, key_name, model_name = OPENAI_COMPATIBLE[p]
             payload = {
-                "model": settings.OPENAI_MODEL,
+                "model": getattr(settings, model_name),
                 "temperature": 0.4,
                 "messages": [{"role": "system", "content": system}, *messages],
             }
             if json_mode:
                 payload["response_format"] = {"type": "json_object"}
             r = requests.post(
-                "https://api.openai.com/v1/chat/completions",
-                headers={"Authorization": f"Bearer {settings.OPENAI_API_KEY}"},
+                url,
+                headers={"Authorization": f"Bearer {getattr(settings, key_name)}"},
                 json=payload,
                 timeout=settings.AI_TIMEOUT,
             )
-            r.raise_for_status()
+            if r.status_code >= 400:
+                raise AIError(_openai_error(p, r))
             return r.json()["choices"][0]["message"]["content"]
 
         if p == "gemini":
@@ -106,6 +117,26 @@ GEMINI_HINTS = {
 }
 
 
+OPENAI_HINTS = {
+    400: "So'rov rad etildi — model nomi yoki so'rov noto'g'ri bo'lishi mumkin.",
+    401: "API kalit noto'g'ri.",
+    403: "API kalitga ruxsat yo'q (mintaqa yoki akkaunt cheklovi bo'lishi mumkin).",
+    404: "Model topilmadi — model nomini tekshiring.",
+    413: "Matn juda uzun — qisqaroq material bilan urinib ko'ring.",
+    429: "So'rovlar limiti tugadi — bir daqiqadan keyin urinib ko'ring yoki qisqaroq material tanlang.",
+}
+
+
+def _openai_error(p: str, r) -> str:
+    try:
+        msg = r.json().get("error", {}).get("message", "")
+    except ValueError:
+        msg = ""
+    name = "Groq" if p == "groq" else "OpenAI"
+    hint = OPENAI_HINTS.get(r.status_code, f"{name} xizmati xatolik qaytardi.")
+    return f"{name} {r.status_code}: {hint}" + (f" ({msg[:200]})" if msg else "")
+
+
 def _gemini_error(r) -> str:
     try:
         msg = r.json().get("error", {}).get("message", "")
@@ -120,13 +151,13 @@ def _gemini_error(r) -> str:
 
 def status() -> dict:
     p = provider()
-    model = {"openai": settings.OPENAI_MODEL, "gemini": settings.GEMINI_MODEL}.get(p, "")
+    model = {"openai": settings.OPENAI_MODEL, "gemini": settings.GEMINI_MODEL, "groq": settings.GROQ_MODEL}.get(p, "")
     return {
         "provider": p,
         "model": model,
         "requested": settings.AI_PROVIDER,
         "configured": p != "mock",
-        "missing_key": settings.AI_PROVIDER in ("openai", "gemini") and p == "mock",
+        "missing_key": settings.AI_PROVIDER in ("openai", "gemini", "groq") and p == "mock",
     }
 
 

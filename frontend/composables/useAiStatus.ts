@@ -10,11 +10,12 @@ export function useAiStatus() {
     } catch {}
     return status.value
   }
+  const names: Record<string, string> = { gemini: 'Gemini', openai: 'OpenAI', groq: 'Groq' }
   const label = computed(() => {
     const s = status.value
     if (!s) return ''
-    if (s.configured) return s.provider === 'gemini' ? `Gemini · ${s.model.replace(/^gemini-/, '')}` : `OpenAI · ${s.model}`
-    return s.missing_key ? `${s.requested === 'gemini' ? 'Gemini' : 'OpenAI'} kaliti yo‘q` : 'Demo rejim'
+    if (s.configured) return `${names[s.provider] ?? s.provider} · ${s.model.replace(/^gemini-/, '')}`
+    return s.missing_key ? `${names[s.requested] ?? s.requested} kaliti yo‘q` : 'Demo rejim'
   })
   return { status, load, label }
 }
