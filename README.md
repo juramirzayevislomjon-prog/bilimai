@@ -209,7 +209,7 @@ GEMINI_MODEL=gemini-3.8-flash
 # yoki Groq (bepul, karta talab qilinmaydi)
 AI_PROVIDER=groq
 GROQ_API_KEY=gsk_...
-GROQ_MODEL=llama-3.3-70b-versatile
+GROQ_MODEL=openai/gpt-oss-120b
 ```
 
 so‘ng konteynerni yangi sozlamalar bilan qayta yarating va ulanishni tekshiring:
